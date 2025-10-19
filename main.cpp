@@ -105,12 +105,17 @@ static void MainLoop() {
 }
 
 int main() {
+	//This section sets the precedence of different operators,more the value higher the precedence.
+	//BinopPrecedence is a map data structure.The value is stored in key value pair.
   BinopPrecedence['<'] = 10;
   BinopPrecedence['+'] = 20;
   BinopPrecedence['-'] = 20;
   BinopPrecedence['*'] = 40;
+//The below line prints ready> on the console.
+//stderr is used because stderror is a no buffer stream ,which means that it takes little to no time in outputing to console unlike stdout (although stdout can also be used over here).
 
   fprintf(stderr, "ready> ");
+//The below line scans the next token.
   getNextToken();
 
   TheModule = std::make_unique<Module>("My awesome JIT", TheContext);
